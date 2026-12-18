@@ -109,11 +109,12 @@ for (const [size, overlap, n, k] of configs) {
     );
     runs.push({ method, ...metrics, metrics, latency: stats(times), details });
   }
+  const hybridMetrics = runs[2].metrics;
   const deltas = runs.slice(0, 2).map(({ method, metrics }) => ({
     baseline: method,
     hybrid: Object.fromEntries(
       Object.keys(metrics).map((key) => {
-        const absolute = runs[2].metrics[key] - metrics[key];
+        const absolute = hybridMetrics[key] - metrics[key];
         return [
           key,
           {
@@ -176,11 +177,11 @@ for (const [size, overlap, n, k] of configs) {
         correct: x.fact ? a.answer.includes(x.fact) : !a.sufficient,
         valid: cited.length === a.citations.length,
         supported: cited.every(
-          (s) => x.rel[s.doc] && a.answer.includes(s.text),
+          (s) => x.rel[s.name] && a.answer.includes(s.text),
         ),
         coverage: Object.keys(x.rel).length
-          ? new Set(cited.filter((s) => x.rel[s.doc]).map((s) => s.doc)).size /
-            Object.keys(x.rel).length
+          ? new Set(cited.filter((s) => x.rel[s.name]).map((s) => s.name))
+              .size / Object.keys(x.rel).length
           : null,
         chars: a.chars,
       });

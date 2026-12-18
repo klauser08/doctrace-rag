@@ -93,7 +93,7 @@ export async function answer(
     fallback: false,
     usage: undefined as Awaited<ReturnType<typeof generate>>["usage"],
   };
-  const relevant = sources.filter((s) => coverage(q, s.text) >= 0.5);
+  const relevant = sources.filter((s) => coverage(q, s.text) > 0.5);
   if (!sources.length) return base;
   if (generateFn) {
     try {
