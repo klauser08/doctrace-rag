@@ -45,7 +45,9 @@ export class Store {
   config: string;
   constructor(path = "library.db", p = provider()) {
     const db = (this.db = new DatabaseSync(path));
-    db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;
+    if (Number(db.prepare("PRAGMA user_version").get()?.user_version) > 1)
+      throw Error("Newer database schema");
+    db.exec(`PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; BEGIN IMMEDIATE;
  CREATE TABLE IF NOT EXISTS docs(id TEXT PRIMARY KEY,name TEXT,type TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP,status TEXT,config TEXT,version INTEGER,error TEXT);
  CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,doc TEXT,status TEXT);
  CREATE TABLE IF NOT EXISTS chunks(id TEXT PRIMARY KEY,doc TEXT REFERENCES docs ON DELETE CASCADE,meta TEXT,v BLOB);
@@ -53,6 +55,7 @@ export class Store {
  PRAGMA user_version=1;
  UPDATE docs SET status='failed',error='Interrupted. Upload again.' WHERE status='indexing';
  UPDATE jobs SET status='failed' WHERE status='indexing';`);
+    db.exec("COMMIT");
     this.config = JSON.stringify([
       p.key,
       env.CHUNK_WORDS || 160,
@@ -68,7 +71,7 @@ export class Store {
     const type = extname(name).toLowerCase();
     if (
       ![".pdf", ".md", ".txt"].includes(type) ||
-      /[\\/:\x00-\x1f]/.test(name) ||
+      /[\\/:\p{Cc}]/u.test(name) ||
       name.length > 180
     )
       throw new Problem(415, "Use a simple PDF, TXT or MD filename.");

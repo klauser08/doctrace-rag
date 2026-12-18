@@ -9,6 +9,7 @@ import { Index, rerank, type Mode } from "../src/rank.ts";
 import { answer } from "../src/answer.ts";
 import { score, stats } from "../src/metrics.ts";
 import { Store } from "../src/store.ts";
+delete process.env.GEMINI_GENERATION_MODEL;
 const science = process.argv[2] === "science",
   trials = process.argv[2] === "trials";
 const { docs, questions } = data(science);
