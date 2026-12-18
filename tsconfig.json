@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "module": "NodeNext",
+    "target": "ES2023",
+    "rewriteRelativeImportExtensions": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "outDir": "dist/server",
+    "rootDir": ".",
+    "types": ["node", "vite/client"]
+  },
+  "include": ["src", "scripts", "tests", "frontend"]
+}
