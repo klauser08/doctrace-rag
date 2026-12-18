@@ -19,22 +19,25 @@ const kind = science || trials ? "local" : "hash";
 const emb = new Embeddings(new DatabaseSync(".cache/bench.db"), provider(kind));
 const git = (...args: string[]) =>
   execFileSync("git", args, { encoding: "utf8" }).trim();
+const checkout = existsSync(".git");
 const machine = {
   cpu: os.cpus()[0].model,
   threads: os.cpus().length,
   ram: os.totalmem(),
   os: os.platform() + os.release(),
   node: process.version,
-  commit: git("rev-parse", "HEAD"),
-  dirty: !!git(
-    "status",
-    "--porcelain",
-    "--",
-    "src",
-    "scripts",
-    "package-lock.json",
-    "data",
-  ),
+  commit: checkout ? git("rev-parse", "HEAD") : "unversioned source",
+  dirty:
+    !checkout ||
+    !!git(
+      "status",
+      "--porcelain",
+      "--",
+      "src",
+      "scripts",
+      "package-lock.json",
+      "data",
+    ),
 };
 const db = new DatabaseSync("library.db");
 db.exec("CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY,result TEXT)");
