@@ -1,1 +1,49 @@
-{"name":"doctrace-rag","private":true,"type":"module","license":"MIT","dependencies":{"@google/genai":"^3.12.0","@huggingface/transformers":"^4.3.2","express":"^5.3.0","express-rate-limit":"^8.7.6","fflate":"^0.8.4","multer":"^2.5.0","p-limit":"^7.3.3","pdf-parse":"^2.4.5","react":"^19.3.1","react-dom":"^19.3.1","zod":"^4.6.7"},"devDependencies":{"@types/express":"^5.0.6","@types/multer":"^2.3.0","@types/node":"^24.19.5","@types/react":"^19.3.4","@types/react-dom":"^19.3.0","@types/supertest":"^7.2.1","oxlint":"^1.98.0","playwright":"^1.66.1","prettier":"^3.10.3","supertest":"^7.3.2","typescript":"^5.9.3","vite":"^7.3.8","vitest":"^4.1.12"},"scripts":{"build":"tsc && vite build frontend --outDir ../dist/web --emptyOutDir","typecheck":"tsc --noEmit","test":"vitest run --maxWorkers=1","lint":"oxlint src scripts tests frontend","ingest":"node --env-file-if-exists=.env scripts/ingest.ts","dev":"node --env-file-if-exists=.env src/server.ts --dev","start":"node --env-file-if-exists=.env dist/server/src/server.js","eval:smoke":"node scripts/eval.ts","eval:scifact":"node scripts/eval.ts science","fetch":"node scripts/fetch.ts","benchmark":"node scripts/eval.ts trials","warm":"node scripts/warm.ts","smoke":"node scripts/browser.ts"}}
+{
+  "name": "doctrace-rag",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@huggingface/transformers": "^4.3.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "fflate": "^0.8.4",
+    "multer": "^2.5.0",
+    "p-limit": "^7.3.3",
+    "pdf-parse": "^2.4.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/supertest": "^7.2.1",
+    "oxlint": "^1.98.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "supertest": "^7.3.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  },
+  "scripts": {
+    "build": "tsc && vite build frontend --outDir ../dist/web --emptyOutDir",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --maxWorkers=1",
+    "lint": "oxlint src scripts tests frontend",
+    "ingest": "node --env-file-if-exists=.env scripts/ingest.ts",
+    "dev": "node --env-file-if-exists=.env src/server.ts --dev",
+    "start": "node --env-file-if-exists=.env dist/server/src/server.js",
+    "eval:smoke": "node scripts/eval.ts",
+    "eval:scifact": "node scripts/eval.ts science",
+    "fetch": "node scripts/fetch.ts",
+    "benchmark": "node scripts/eval.ts trials",
+    "warm": "node scripts/warm.ts",
+    "smoke": "node scripts/browser.ts"
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1",
+    "q": "E_POOL_17",
+    "rel": { "errors.md": 1 },
+    "fact": "idle leases"
+  },
+  { "id": "2", "q": "POST /v2/events", "rel": { "api.md": 1 }, "fact": "202" },
+  {
+    "id": "3",
+    "q": "POOL_MAX starter",
+    "rel": { "config.md": 1 },
+    "fact": "12"
+  },
+  {
+    "id": "4",
+    "q": "How do I prevent duplicate submissions?",
+    "rel": { "api.md": 1 },
+    "fact": "Idempotency-Key"
+  },
+  {
+    "id": "5",
+    "q": "How long are receipts retained?",
+    "rel": { "faq.md": 1 },
+    "fact": "48 hours"
+  },
+  { "id": "6", "q": "gateway port", "rel": { "setup.md": 1 }, "fact": "7341" },
+  {
+    "id": "7",
+    "q": "harbor restore",
+    "rel": { "runbook.md": 1 },
+    "fact": "drain traffic"
+  },
+  {
+    "id": "8",
+    "q": "harbor check",
+    "rel": { "setup.md": 1, "runbook.md": 1 },
+    "fact": "readiness"
+  },
+  {
+    "id": "9",
+    "q": "POOL_MAX database",
+    "rel": { "config.md": 1, "errors.md": 1 },
+    "fact": "POOL_MAX"
+  },
+  {
+    "id": "10",
+    "q": "gateway",
+    "rel": { "setup.md": 1, "api.md": 1, "runbook.md": 1, "config.md": 1 },
+    "fact": "gateway"
+  },
+  {
+    "id": "11",
+    "q": "How do I avoid replaying the same payload?",
+    "rel": { "api.md": 1 },
+    "fact": "Idempotency-Key"
+  },
+  { "id": "12", "q": "What is the capital of Peru?", "rel": {} },
+  { "id": "13", "q": "What is the gateway SLA?", "rel": {} },
+  { "id": "14", "q": "lunar orbit", "rel": {} },
+  { "id": "15", "q": "Does Harbor support SAML authentication?", "rel": {} }
+]
